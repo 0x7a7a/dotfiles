@@ -63,6 +63,7 @@ path=(
   $HOME/.local/share/nvim/mason/bin
   /usr/local/opt/mysql-client/bin
   /usr/local/opt/openresty/nginx/sbin
+  /opt/homebrew/opt/rustup/bin
   /usr/local/sbin
   $path
 )

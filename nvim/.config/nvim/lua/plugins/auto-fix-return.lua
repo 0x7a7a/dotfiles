@@ -11,6 +11,8 @@ return {
   },
 
   config = function()
-    require('auto-fix-return').setup({})
+    require('auto-fix-return').setup({
+      log_level = vim.log.levels.ERROR,
+    })
   end,
 }
