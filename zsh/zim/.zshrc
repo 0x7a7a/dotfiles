@@ -59,6 +59,7 @@ path=(
   $HOME/.zvm/self
   $HOME/.local/bin
   $HOME/.local/share/bob/nvim-bin
+  "$HOME/Library/Application Support/bob/nvim-bin"
   $HOME/.local/share/nvim/mason/bin
   /usr/local/opt/mysql-client/bin
   /usr/local/opt/openresty/nginx/sbin
