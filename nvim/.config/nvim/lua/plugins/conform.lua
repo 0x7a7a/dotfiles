@@ -21,17 +21,14 @@ return {
             return {}
           end,
         },
-        prettier = {
-          prepend_args = function()
-            return {
-              '--no-semi',
-              '--single-quote',
-              '--no-bracket-spacing',
-              '--print-width',
-              '80',
-              '--config-precedence',
-              'prefer-file',
-            }
+        oxfmt = {
+          prepend_args = function(self, ctx)
+            -- Prefer project config; otherwise keep the editor's formatting defaults.
+            if require('conform.formatters.oxfmt').cwd(self, ctx) then
+              return {}
+            end
+
+            return { '--config', vim.fn.stdpath('config') .. '/.oxfmtrc.json' }
           end,
         },
         goctl = {
@@ -43,14 +40,14 @@ return {
         python = { 'ruff_format' },
         lua = { 'stylua' },
         go = { 'goimports', 'goimports-reviser', 'gofumpt' },
-        typescript = { 'prettier' },
-        typescriptreact = { 'prettier' },
-        javascript = { 'prettier' },
-        vue = { 'prettier' },
-        css = { 'prettier' },
-        json = { 'prettier' },
-        jsonc = { 'prettier' },
-        svelte = { 'prettier' },
+        typescript = { 'oxfmt' },
+        typescriptreact = { 'oxfmt' },
+        javascript = { 'oxfmt' },
+        vue = { 'oxfmt' },
+        css = { 'oxfmt' },
+        json = { 'oxfmt' },
+        jsonc = { 'oxfmt' },
+        svelte = { 'oxfmt' },
         api = { 'goctl' },
       },
 
