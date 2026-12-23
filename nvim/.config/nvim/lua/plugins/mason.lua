@@ -25,6 +25,7 @@ return {
         'eslint-lsp',
         'emmylua_ls',
         'oxfmt',
+        'prettier',
         'vtsls',
         'vue-language-server',
         'typescript-language-server',
